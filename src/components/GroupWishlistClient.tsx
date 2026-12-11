@@ -123,26 +123,6 @@ export default function GroupWishlistClient({ slug }: { slug: string }) {
     }
   }
 
-  async function toggleReserve(item: WishlistItem) {
-    const next = !item.reserved;
-    setParticipants((prev) =>
-      prev.map((p) => ({
-        ...p,
-        items: p.items.map((i) =>
-          i.id === item.id ? { ...i, reserved: next } : i
-        ),
-      }))
-    );
-    const res = await fetch(`/api/items/${item.id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ reserved: next }),
-    });
-    if (!res.ok) {
-      await loadGroup();
-    }
-  }
-
   async function deleteItem(id: string) {
     const res = await fetch(`/api/items/${id}`, { method: "DELETE" });
     if (res.ok) {
@@ -388,19 +368,6 @@ export default function GroupWishlistClient({ slug }: { slug: string }) {
                                   </>
                                 )}
                               </a>
-                              {item.reserved && (
-                                <span className="tag-reserved">
-                                  <Check size={13} />
-                                  Reservado
-                                </span>
-                              )}
-                              <button
-                                className="btn btn-ghost btn-sm"
-                                type="button"
-                                onClick={() => toggleReserve(item)}
-                              >
-                                {item.reserved ? "Liberar" : "Lo regalo yo"}
-                              </button>
                               <button
                                 className="btn btn-ghost btn-sm"
                                 type="button"
