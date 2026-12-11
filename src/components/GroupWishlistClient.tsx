@@ -16,6 +16,7 @@ import {
   X,
 } from "lucide-react";
 import { getMercadoLibreSearchUrl, getStorePreview } from "@/lib/storePreview";
+import { avatarStyle } from "@/lib/avatar";
 
 interface WishlistItem {
   id: string;
@@ -273,7 +274,7 @@ export default function GroupWishlistClient({ slug }: { slug: string }) {
                   }}
                 >
                   <div className="person-name">
-                    <div className="avatar">
+                    <div className="avatar" style={avatarStyle(person.name)}>
                       {person.name.slice(0, 1).toUpperCase()}
                     </div>
                     <span>{person.name}</span>
