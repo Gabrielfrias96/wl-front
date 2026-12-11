@@ -604,3 +604,217 @@ body {
   background: rgba(250, 204, 21, 0.25);
 }
 
+.sheet-handle {
+  display: none;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.icon-only-btn {
+  min-width: 38px;
+  min-height: 38px;
+  padding: 0;
+}
+
+/* Mobile UX optimizations */
+@media (max-width: 640px) {
+  .page-wrap {
+    padding: 18px 14px calc(48px + env(safe-area-inset-bottom));
+  }
+
+  .hero {
+    margin-bottom: 22px;
+  }
+
+  .hero p {
+    font-size: 0.96rem;
+  }
+
+  .card {
+    padding: 18px 16px;
+    border-radius: 18px;
+  }
+
+  /* Avoid iOS Safari auto-zoom on input focus */
+  .input {
+    font-size: 16px;
+    min-height: 46px;
+    padding: 12px 14px;
+  }
+
+  .btn {
+    min-height: 44px;
+  }
+
+  .btn-sm {
+    min-height: 38px;
+    padding: 8px 12px;
+  }
+
+  .group-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .group-header .actions-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .group-header .actions-row .btn {
+    width: 100%;
+    padding: 11px 10px;
+    font-size: 0.9rem;
+  }
+
+  .toolbar {
+    position: sticky;
+    top: 8px;
+    z-index: 20;
+    margin-bottom: 16px;
+    padding: 4px 0;
+  }
+
+  .toolbar .search-input {
+    background: rgba(13, 38, 25, 0.92);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  }
+
+  .person-card {
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .person-head {
+    gap: 8px;
+  }
+
+  .person-name {
+    font-size: 1.02rem;
+    min-width: 0;
+  }
+
+  .person-name span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .avatar {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+  }
+
+  .person-head .actions-row {
+    gap: 6px;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+  }
+
+  .count-pill {
+    padding: 3px 8px;
+    font-size: 0.76rem;
+    white-space: nowrap;
+  }
+
+  .item-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .item-info {
+    min-width: 0;
+  }
+
+  .item-title {
+    font-size: 0.98rem;
+    word-break: break-word;
+  }
+
+  .item-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .item-actions a.btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+
+  .item-actions button.btn {
+    flex: 1;
+  }
+
+  .item-actions button[title="Eliminar regalo"] {
+    flex: 0 0 40px;
+    padding: 0;
+  }
+
+  .form-row-2 {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  /* Bottom sheet modal on mobile */
+  .modal-backdrop {
+    align-items: end;
+    padding: 0;
+  }
+
+  .modal {
+    max-width: 100%;
+    max-height: 90dvh;
+    overflow-y: auto;
+    border-radius: 22px 22px 0 0;
+    border-bottom: none;
+    padding: 12px 18px calc(22px + env(safe-area-inset-bottom));
+    animation: slideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .sheet-handle {
+    display: block;
+    width: 40px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.28);
+    margin: 0 auto 14px;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow,
+  .person-card,
+  .modal-backdrop,
+  .modal,
+  .person-collapse,
+  .person-chevron {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+

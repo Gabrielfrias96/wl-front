@@ -408,18 +408,20 @@ export default function GroupWishlistClient({ slug }: { slug: string }) {
             if (e.target === e.currentTarget) setModalOpen(false);
           }}
         >
-          <div className="modal">
+          <div className="modal" role="dialog" aria-modal="true">
+            <div className="sheet-handle" aria-hidden="true" />
             <div className="modal-head">
               <h2 style={{ display: "flex", alignItems: "center", gap: 8 }}>
                 <Gift size={20} color="#facc15" />
                 Agregar a mi wishlist
               </h2>
               <button
-                className="btn btn-ghost btn-sm"
+                className="btn btn-ghost btn-sm icon-only-btn"
                 type="button"
+                aria-label="Cerrar"
                 onClick={() => setModalOpen(false)}
               >
-                <X size={16} />
+                <X size={18} />
               </button>
             </div>
 
@@ -432,6 +434,8 @@ export default function GroupWishlistClient({ slug }: { slug: string }) {
                   id="person-name"
                   className="input"
                   placeholder="Ej: Gabriel"
+                  autoComplete="given-name"
+                  enterKeyHint="next"
                   value={personName}
                   onChange={(e) => setPersonName(e.target.value)}
                   required
@@ -446,6 +450,7 @@ export default function GroupWishlistClient({ slug }: { slug: string }) {
                   id="item-title"
                   className="input"
                   placeholder="Ej: Camiseta titular talle M"
+                  enterKeyHint="next"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   required
@@ -459,6 +464,11 @@ export default function GroupWishlistClient({ slug }: { slug: string }) {
                 <input
                   id="item-url"
                   className="input"
+                  type="url"
+                  inputMode="url"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  enterKeyHint="next"
                   placeholder="https://articulo.mercadolibre.com.ar/..."
                   value={url}
                   onChange={(e) => setUrl(e.target.value)}
@@ -466,28 +476,32 @@ export default function GroupWishlistClient({ slug }: { slug: string }) {
                 />
               </div>
 
-              <div className="field">
-                <label htmlFor="item-price">Precio aproximado (opcional)</label>
-                <input
-                  id="item-price"
-                  className="input"
-                  placeholder="Ej: $35.000"
-                  value={price}
-                  onChange={(e) => setPrice(e.target.value)}
-                  maxLength={40}
-                />
-              </div>
+              <div className="form-row-2">
+                <div className="field">
+                  <label htmlFor="item-price">Precio aprox. (opcional)</label>
+                  <input
+                    id="item-price"
+                    className="input"
+                    placeholder="Ej: $35.000"
+                    enterKeyHint="next"
+                    value={price}
+                    onChange={(e) => setPrice(e.target.value)}
+                    maxLength={40}
+                  />
+                </div>
 
-              <div className="field">
-                <label htmlFor="item-note">Color, talle o aclaración (opcional)</label>
-                <input
-                  id="item-note"
-                  className="input"
-                  placeholder="Ej: Color verde o negro"
-                  value={note}
-                  onChange={(e) => setNote(e.target.value)}
-                  maxLength={140}
-                />
+                <div className="field">
+                  <label htmlFor="item-note">Color / talle (opcional)</label>
+                  <input
+                    id="item-note"
+                    className="input"
+                    placeholder="Ej: Verde, talle M"
+                    enterKeyHint="done"
+                    value={note}
+                    onChange={(e) => setNote(e.target.value)}
+                    maxLength={140}
+                  />
+                </div>
               </div>
 
               <button
