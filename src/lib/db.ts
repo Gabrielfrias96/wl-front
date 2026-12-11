@@ -61,9 +61,11 @@ async function ensureLocalSchema(pool: pg.Pool): Promise<void> {
           url TEXT NOT NULL,
           price TEXT,
           note TEXT,
+          image_url TEXT,
           reserved BOOLEAN NOT NULL DEFAULT FALSE,
           created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
         );
+        ALTER TABLE wishlist_items ADD COLUMN IF NOT EXISTS image_url TEXT;
         CREATE INDEX IF NOT EXISTS idx_wishlist_items_participant
           ON wishlist_items (participant_id, created_at DESC);
       `);

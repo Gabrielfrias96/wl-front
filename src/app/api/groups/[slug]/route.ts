@@ -22,6 +22,7 @@ interface ItemRow {
   url: string;
   price: string | null;
   note: string | null;
+  image_url: string | null;
   reserved: boolean;
   created_at: string;
 }
@@ -57,7 +58,7 @@ export async function GET(
 
     if (participantIds.length > 0) {
       const itemsRes = await query<ItemRow>(
-        `SELECT id, participant_id, title, url, price, note, reserved, created_at
+        `SELECT id, participant_id, title, url, price, note, image_url, reserved, created_at
          FROM wishlist_items
          WHERE participant_id = ANY($1::uuid[])
          ORDER BY created_at DESC`,
