@@ -301,7 +301,18 @@ body {
   background: var(--bg-card);
   border: 1px solid var(--border-soft);
   border-radius: var(--radius);
-  padding: 18px 20px;
+  padding: 16px 20px;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+  animation: fadeUp 0.35s ease both;
+}
+
+.person-card:hover {
+  border-color: var(--border);
+  background: var(--bg-card-hover);
+}
+
+.person-card.is-open {
+  border-color: var(--border);
 }
 
 .person-head {
@@ -309,9 +320,55 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 14px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--border-soft);
+  cursor: pointer;
+  user-select: none;
+  border-radius: 10px;
+}
+
+.person-chevron {
+  color: var(--text-muted);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.person-chevron.rotated {
+  transform: rotate(180deg);
+  color: var(--gold);
+}
+
+.person-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.24s ease;
+}
+
+.person-collapse.open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.person-collapse-inner {
+  overflow: hidden;
+}
+
+.person-collapse.open .items-list {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-soft);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .person-name {
@@ -433,6 +490,7 @@ body {
   place-items: center;
   padding: 16px;
   z-index: 50;
+  animation: fadeIn 0.2s ease both;
 }
 
 .modal {
@@ -443,6 +501,23 @@ body {
   border-radius: var(--radius);
   padding: 22px;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  animation: popIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .modal-head {

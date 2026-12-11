@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   ArrowLeft,
   Check,
+  ChevronDown,
   Copy,
   ExternalLink,
   Gift,
@@ -44,6 +45,7 @@ export default function GroupWishlistClient({ slug }: { slug: string }) {
   const [group, setGroup] = useState<Group | null>(null);
   const [participants, setParticipants] = useState<Participant[]>([]);
   const [search, setSearch] = useState("");
+  const [openIds, setOpenIds] = useState<Record<string, boolean>>({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
@@ -146,6 +148,10 @@ export default function GroupWishlistClient({ slug }: { slug: string }) {
     if (res.ok) {
       await loadGroup();
     }
+  }
+
+  function togglePerson(id: string) {
+    setOpenIds((prev) => ({ ...prev, [id]: !prev[id] }));
   }
 
   const filtered = participants.filter((p) => {
@@ -257,105 +263,141 @@ export default function GroupWishlistClient({ slug }: { slug: string }) {
         </div>
       ) : (
         <div className="participants-grid">
-          {filtered.map((person) => (
-            <article key={person.id} className="person-card">
-              <div className="person-head">
-                <div className="person-name">
-                  <div className="avatar">
-                    {person.name.slice(0, 1).toUpperCase()}
-                  </div>
-                  <span>{person.name}</span>
-                </div>
-                <div className="actions-row" style={{ alignItems: "center" }}>
-                  <span className="count-pill">
-                    {person.items.length}{" "}
-                    {person.items.length === 1 ? "deseo" : "deseos"}
-                  </span>
-                  <button
-                    className="btn btn-ghost btn-sm"
-                    type="button"
-                    onClick={() => {
-                      setPersonName(person.name);
-                      setModalOpen(true);
-                    }}
-                  >
-                    <Plus size={14} />
-                    Sumar
-                  </button>
-                </div>
-              </div>
+          {filtered.map((person, index) => {
+            const q = search.trim().toLowerCase();
+            const matchesItem =
+              Boolean(q) &&
+              person.items.some((i) => i.title.toLowerCase().includes(q));
+            const isOpen =
+              openIds[person.id] !== undefined
+                ? openIds[person.id]
+                : filtered.length === 1 || matchesItem;
 
-              <div className="items-list">
-                {person.items.map((item) => {
-                  const preview = getStorePreview(item.url);
-                  return (
-                    <div
-                      key={item.id}
-                      className={`item-row ${item.reserved ? "reserved" : ""}`}
-                    >
-                      <div className="item-info">
-                        <div className="item-title-row">
-                          <img
-                            src={preview.faviconUrl}
-                            alt=""
-                            width={18}
-                            height={18}
-                            className="store-favicon"
-                          />
-                          <a
-                            href={item.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="item-title"
-                          >
-                            {item.title}
-                          </a>
-                        </div>
-                        <div className="item-meta">
-                          <span className="store-host">{preview.host}</span>
-                          {item.price && <span>· {item.price}</span>}
-                          {item.note && <span>· {item.note}</span>}
-                        </div>
-                      </div>
-
-                      <div className="item-actions">
-                        <a
-                          href={item.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={`btn btn-sm btn-store-${preview.variant}`}
-                        >
-                          {preview.ctaLabel}
-                          <ExternalLink size={13} />
-                        </a>
-                        {item.reserved && (
-                          <span className="tag-reserved">
-                            <Check size={13} />
-                            Reservado
-                          </span>
-                        )}
-                        <button
-                          className="btn btn-ghost btn-sm"
-                          type="button"
-                          onClick={() => toggleReserve(item)}
-                        >
-                          {item.reserved ? "Liberar" : "Lo regalo yo"}
-                        </button>
-                        <button
-                          className="btn btn-ghost btn-sm"
-                          type="button"
-                          title="Eliminar regalo"
-                          onClick={() => deleteItem(item.id)}
-                        >
-                          <Trash2 size={14} />
-                        </button>
-                      </div>
+            return (
+              <article
+                key={person.id}
+                className={`person-card ${isOpen ? "is-open" : ""}`}
+                style={{ animationDelay: `${Math.min(index * 45, 280)}ms` }}
+              >
+                <div
+                  className="person-head"
+                  role="button"
+                  tabIndex={0}
+                  aria-expanded={isOpen}
+                  onClick={() => togglePerson(person.id)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      togglePerson(person.id);
+                    }
+                  }}
+                >
+                  <div className="person-name">
+                    <div className="avatar">
+                      {person.name.slice(0, 1).toUpperCase()}
                     </div>
-                  );
-                })}
-              </div>
-            </article>
-          ))}
+                    <span>{person.name}</span>
+                  </div>
+                  <div className="actions-row" style={{ alignItems: "center" }}>
+                    <span className="count-pill">
+                      {person.items.length}{" "}
+                      {person.items.length === 1 ? "deseo" : "deseos"}
+                    </span>
+                    <button
+                      className="btn btn-ghost btn-sm"
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setPersonName(person.name);
+                        setModalOpen(true);
+                      }}
+                    >
+                      <Plus size={14} />
+                      Sumar
+                    </button>
+                    <ChevronDown
+                      size={18}
+                      className={`person-chevron ${isOpen ? "rotated" : ""}`}
+                    />
+                  </div>
+                </div>
+
+                <div className={`person-collapse ${isOpen ? "open" : ""}`}>
+                  <div className="person-collapse-inner">
+                    <div className="items-list">
+                      {person.items.map((item) => {
+                        const preview = getStorePreview(item.url);
+                        return (
+                          <div
+                            key={item.id}
+                            className={`item-row ${item.reserved ? "reserved" : ""}`}
+                          >
+                            <div className="item-info">
+                              <div className="item-title-row">
+                                <img
+                                  src={preview.faviconUrl}
+                                  alt=""
+                                  width={18}
+                                  height={18}
+                                  className="store-favicon"
+                                />
+                                <a
+                                  href={item.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="item-title"
+                                >
+                                  {item.title}
+                                </a>
+                              </div>
+                              <div className="item-meta">
+                                <span className="store-host">{preview.host}</span>
+                                {item.price && <span>· {item.price}</span>}
+                                {item.note && <span>· {item.note}</span>}
+                              </div>
+                            </div>
+
+                            <div className="item-actions">
+                              <a
+                                href={item.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={`btn btn-sm btn-store-${preview.variant}`}
+                              >
+                                {preview.ctaLabel}
+                                <ExternalLink size={13} />
+                              </a>
+                              {item.reserved && (
+                                <span className="tag-reserved">
+                                  <Check size={13} />
+                                  Reservado
+                                </span>
+                              )}
+                              <button
+                                className="btn btn-ghost btn-sm"
+                                type="button"
+                                onClick={() => toggleReserve(item)}
+                              >
+                                {item.reserved ? "Liberar" : "Lo regalo yo"}
+                              </button>
+                              <button
+                                className="btn btn-ghost btn-sm"
+                                type="button"
+                                title="Eliminar regalo"
+                                onClick={() => deleteItem(item.id)}
+                              >
+                                <Trash2 size={14} />
+                              </button>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       )}
 
