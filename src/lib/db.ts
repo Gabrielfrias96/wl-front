@@ -3,15 +3,17 @@ import { createDatabaseConnector } from "@aws-amplifygen3/db-js";
 
 const { Pool } = pg;
 
+// En Amplify el esquema lo aplican las migraciones de migrations/ durante el deploy.
+// Solo en local (DATABASE_URL) creamos las tablas al arrancar.
+const IS_AMPLIFY =
+  Boolean(process.env.AMPLIFY_DATABASE_HOST) ||
+  Boolean(process.env.AMPLIFY_BACKEND_BRANCH_ARN);
+
 let poolPromise: Promise<pg.Pool> | null = null;
 let schemaReady: Promise<void> | null = null;
 
 async function createPool(): Promise<pg.Pool> {
-  const isAmplify =
-    Boolean(process.env.AMPLIFY_DATABASE_HOST) ||
-    Boolean(process.env.AMPLIFY_BACKEND_BRANCH_ARN);
-
-  if (isAmplify) {
+  if (IS_AMPLIFY) {
     const db = createDatabaseConnector();
     const config = await db.pgConfig();
     return new Pool(config);
@@ -33,10 +35,9 @@ export async function getPool(): Promise<pg.Pool> {
   return poolPromise;
 }
 
-async function ensureSchema(pool: pg.Pool): Promise<void> {
+async function ensureLocalSchema(pool: pg.Pool): Promise<void> {
   if (!schemaReady) {
     schemaReady = (async () => {
-      await pool.query(`CREATE EXTENSION IF NOT EXISTS pgcrypto;`);
       await pool.query(`
         CREATE TABLE IF NOT EXISTS groups (
           id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -45,20 +46,14 @@ async function ensureSchema(pool: pg.Pool): Promise<void> {
           budget_note TEXT,
           created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
         );
-      `);
-      await pool.query(`
         CREATE TABLE IF NOT EXISTS participants (
           id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
           group_id UUID NOT NULL REFERENCES groups(id) ON DELETE CASCADE,
           name TEXT NOT NULL,
           created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
         );
-      `);
-      await pool.query(`
         CREATE UNIQUE INDEX IF NOT EXISTS participants_group_name_unique
           ON participants (group_id, lower(name));
-      `);
-      await pool.query(`
         CREATE TABLE IF NOT EXISTS wishlist_items (
           id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
           participant_id UUID NOT NULL REFERENCES participants(id) ON DELETE CASCADE,
@@ -69,8 +64,6 @@ async function ensureSchema(pool: pg.Pool): Promise<void> {
           reserved BOOLEAN NOT NULL DEFAULT FALSE,
           created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
         );
-      `);
-      await pool.query(`
         CREATE INDEX IF NOT EXISTS idx_wishlist_items_participant
           ON wishlist_items (participant_id, created_at DESC);
       `);
@@ -84,6 +77,8 @@ export async function query<T extends pg.QueryResultRow = pg.QueryResultRow>(
   params?: unknown[]
 ): Promise<pg.QueryResult<T>> {
   const pool = await getPool();
-  await ensureSchema(pool);
+  if (!IS_AMPLIFY) {
+    await ensureLocalSchema(pool);
+  }
   return pool.query<T>(text, params);
 }
