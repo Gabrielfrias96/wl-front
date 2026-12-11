@@ -47,3 +47,8 @@ export function getStorePreview(rawUrl: string): StorePreview {
     variant,
   };
 }
+
+export function getMercadoLibreSearchUrl(query: string): string {
+  const cleaned = query.trim().replace(/\s+/g, "-");
+  return `https://listado.mercadolibre.com.ar/${encodeURIComponent(cleaned)}`;
+}

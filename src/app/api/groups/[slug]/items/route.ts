@@ -12,7 +12,8 @@ export async function POST(
 
     const personName = String(body?.personName ?? "").trim();
     const title = String(body?.title ?? "").trim();
-    const url = normalizeUrl(String(body?.url ?? ""));
+    const rawUrl = String(body?.url ?? "").trim();
+    const url = rawUrl ? normalizeUrl(rawUrl) : "";
     const price = String(body?.price ?? "").trim() || null;
     const note = String(body?.note ?? "").trim() || null;
 
@@ -28,9 +29,9 @@ export async function POST(
         { status: 400 }
       );
     }
-    if (!url) {
+    if (rawUrl && !url) {
       return NextResponse.json(
-        { error: "Ingresá un link válido del producto (ej: https://...)." },
+        { error: "El link no parece válido (ej: https://...)." },
         { status: 400 }
       );
     }

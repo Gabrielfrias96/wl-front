@@ -15,7 +15,7 @@ import {
   TreePine,
   X,
 } from "lucide-react";
-import { getStorePreview } from "@/lib/storePreview";
+import { getMercadoLibreSearchUrl, getStorePreview } from "@/lib/storePreview";
 
 interface WishlistItem {
   id: string;
@@ -326,7 +326,11 @@ export default function GroupWishlistClient({ slug }: { slug: string }) {
                   <div className="person-collapse-inner">
                     <div className="items-list">
                       {person.items.map((item) => {
-                        const preview = getStorePreview(item.url);
+                        const hasUrl = Boolean(item.url?.trim());
+                        const preview = hasUrl ? getStorePreview(item.url) : null;
+                        const actionHref = hasUrl
+                          ? item.url
+                          : getMercadoLibreSearchUrl(item.title);
                         return (
                           <div
                             key={item.id}
@@ -334,15 +338,19 @@ export default function GroupWishlistClient({ slug }: { slug: string }) {
                           >
                             <div className="item-info">
                               <div className="item-title-row">
-                                <img
-                                  src={preview.faviconUrl}
-                                  alt=""
-                                  width={18}
-                                  height={18}
-                                  className="store-favicon"
-                                />
+                                {preview ? (
+                                  <img
+                                    src={preview.faviconUrl}
+                                    alt=""
+                                    width={18}
+                                    height={18}
+                                    className="store-favicon"
+                                  />
+                                ) : (
+                                  <Gift size={16} color="#facc15" style={{ flexShrink: 0 }} />
+                                )}
                                 <a
-                                  href={item.url}
+                                  href={actionHref}
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   className="item-title"
@@ -351,7 +359,11 @@ export default function GroupWishlistClient({ slug }: { slug: string }) {
                                 </a>
                               </div>
                               <div className="item-meta">
-                                <span className="store-host">{preview.host}</span>
+                                {preview ? (
+                                  <span className="store-host">{preview.host}</span>
+                                ) : (
+                                  <span className="store-host">Sin link</span>
+                                )}
                                 {item.price && <span>· {item.price}</span>}
                                 {item.note && <span>· {item.note}</span>}
                               </div>
@@ -359,13 +371,22 @@ export default function GroupWishlistClient({ slug }: { slug: string }) {
 
                             <div className="item-actions">
                               <a
-                                href={item.url}
+                                href={actionHref}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className={`btn btn-sm btn-store-${preview.variant}`}
+                                className={`btn btn-sm btn-store-${preview ? preview.variant : "ml"}`}
                               >
-                                {preview.ctaLabel}
-                                <ExternalLink size={13} />
+                                {preview ? (
+                                  <>
+                                    {preview.ctaLabel}
+                                    <ExternalLink size={13} />
+                                  </>
+                                ) : (
+                                  <>
+                                    <Search size={13} />
+                                    Buscar en Mercado Libre
+                                  </>
+                                )}
                               </a>
                               {item.reserved && (
                                 <span className="tag-reserved">
@@ -460,7 +481,7 @@ export default function GroupWishlistClient({ slug }: { slug: string }) {
               </div>
 
               <div className="field">
-                <label htmlFor="item-url">Link del producto</label>
+                <label htmlFor="item-url">Link del producto (opcional)</label>
                 <input
                   id="item-url"
                   className="input"
@@ -472,7 +493,6 @@ export default function GroupWishlistClient({ slug }: { slug: string }) {
                   placeholder="https://articulo.mercadolibre.com.ar/..."
                   value={url}
                   onChange={(e) => setUrl(e.target.value)}
-                  required
                 />
               </div>
 
