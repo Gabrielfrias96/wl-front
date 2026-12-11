@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { query } from "@/lib/db";
 import { normalizeUrl } from "@/lib/slug";
-import { fetchProductImage } from "@/lib/ogPreview";
 
 export async function POST(
   request: Request,
@@ -59,7 +58,6 @@ export async function POST(
     }
 
     const participant = participantRes.rows[0];
-    const imageUrl = url ? await fetchProductImage(url) : null;
 
     const itemRes = await query<{
       id: string;
@@ -68,14 +66,13 @@ export async function POST(
       url: string;
       price: string | null;
       note: string | null;
-      image_url: string | null;
       reserved: boolean;
       created_at: string;
     }>(
-      `INSERT INTO wishlist_items (participant_id, title, url, price, note, image_url)
-       VALUES ($1, $2, $3, $4, $5, $6)
-       RETURNING id, participant_id, title, url, price, note, image_url, reserved, created_at`,
-      [participant.id, title, url, price, note, imageUrl]
+      `INSERT INTO wishlist_items (participant_id, title, url, price, note)
+       VALUES ($1, $2, $3, $4, $5)
+       RETURNING id, participant_id, title, url, price, note, reserved, created_at`,
+      [participant.id, title, url, price, note]
     );
 
     return NextResponse.json(

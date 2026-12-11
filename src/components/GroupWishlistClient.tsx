@@ -25,7 +25,6 @@ interface WishlistItem {
   url: string;
   price: string | null;
   note: string | null;
-  image_url: string | null;
   reserved: boolean;
   created_at: string;
 }
@@ -306,9 +305,7 @@ export default function GroupWishlistClient({ slug }: { slug: string }) {
 
                 <div className={`person-collapse ${isOpen ? "open" : ""}`}>
                   <div className="person-collapse-inner">
-                    <div
-                      className={`items-list ${person.items.length > 1 ? "items-grid" : "items-single"}`}
-                    >
+                    <div className="items-list">
                       {person.items.map((item) => {
                         const hasUrl = Boolean(item.url?.trim());
                         const preview = hasUrl ? getStorePreview(item.url) : null;
@@ -316,83 +313,49 @@ export default function GroupWishlistClient({ slug }: { slug: string }) {
                           ? item.url
                           : getMercadoLibreSearchUrl(item.title);
                         return (
-                          <div key={item.id} className="wish-card">
-                            {item.image_url ? (
-                              <a
-                                href={actionHref}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="wish-cover-wrap"
-                              >
-                                <img
-                                  src={item.image_url}
-                                  alt={item.title}
-                                  className="wish-cover"
-                                  loading="lazy"
-                                />
-                                {preview && (
-                                  <span className="wish-cover-badge">
-                                    <img
-                                      src={preview.faviconUrl}
-                                      alt=""
-                                      width={14}
-                                      height={14}
-                                      className="store-favicon"
-                                    />
-                                    {preview.storeName}
-                                  </span>
-                                )}
-                              </a>
-                            ) : (
-                              <div className="wish-banner">
+                          <div
+                            key={item.id}
+                            className={`item-row ${item.reserved ? "reserved" : ""}`}
+                          >
+                            <div className="item-info">
+                              <div className="item-title-row">
                                 {preview ? (
-                                  <>
-                                    <img
-                                      src={preview.faviconUrl}
-                                      alt=""
-                                      width={16}
-                                      height={16}
-                                      className="store-favicon"
-                                    />
-                                    <span className="store-host">{preview.host}</span>
-                                  </>
+                                  <img
+                                    src={preview.faviconUrl}
+                                    alt=""
+                                    width={18}
+                                    height={18}
+                                    className="store-favicon"
+                                  />
                                 ) : (
-                                  <>
-                                    <Gift size={15} color="#facc15" />
-                                    <span className="store-host">Sin link directo</span>
-                                  </>
+                                  <Gift size={16} color="#facc15" style={{ flexShrink: 0 }} />
                                 )}
+                                <a
+                                  href={actionHref}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="item-title"
+                                >
+                                  {item.title}
+                                </a>
                               </div>
-                            )}
-
-                            <div className="wish-body">
-                              <a
-                                href={actionHref}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="wish-title"
-                              >
-                                {item.title}
-                              </a>
-
-                              {(item.price || item.note) && (
-                                <div className="wish-meta">
-                                  {item.price && (
-                                    <span className="wish-price">{item.price}</span>
-                                  )}
-                                  {item.note && (
-                                    <span className="wish-note">{item.note}</span>
-                                  )}
-                                </div>
-                              )}
+                              <div className="item-meta">
+                                {preview ? (
+                                  <span className="store-host">{preview.host}</span>
+                                ) : (
+                                  <span className="store-host">Sin link</span>
+                                )}
+                                {item.price && <span>· {item.price}</span>}
+                                {item.note && <span>· {item.note}</span>}
+                              </div>
                             </div>
 
-                            <div className="wish-footer">
+                            <div className="item-actions">
                               <a
                                 href={actionHref}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className={`btn btn-sm wish-cta btn-store-${preview ? preview.variant : "ml"}`}
+                                className={`btn btn-sm btn-store-${preview ? preview.variant : "ml"}`}
                               >
                                 {preview ? (
                                   <>
@@ -407,10 +370,9 @@ export default function GroupWishlistClient({ slug }: { slug: string }) {
                                 )}
                               </a>
                               <button
-                                className="btn btn-ghost btn-sm icon-only-btn"
+                                className="btn btn-ghost btn-sm"
                                 type="button"
                                 title="Eliminar regalo"
-                                aria-label="Eliminar regalo"
                                 onClick={() => deleteItem(item.id)}
                               >
                                 <Trash2 size={14} />
