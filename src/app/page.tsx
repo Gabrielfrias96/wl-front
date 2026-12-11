@@ -47,6 +47,15 @@ export default function HomePage() {
   return (
     <>
       <header className="hero">
+        <div className="hero-logo-wrap">
+          <img
+            src="/logo.svg"
+            alt="Wishlist Navideña"
+            width={68}
+            height={68}
+            className="brand-logo"
+          />
+        </div>
         <div className="badge">
           <Sparkles size={15} />
           Navidad 2026

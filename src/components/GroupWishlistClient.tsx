@@ -14,6 +14,7 @@ import {
   TreePine,
   X,
 } from "lucide-react";
+import { getStorePreview } from "@/lib/storePreview";
 
 interface WishlistItem {
   id: string;
@@ -190,7 +191,13 @@ export default function GroupWishlistClient({ slug }: { slug: string }) {
       <header className="group-header">
         <div className="group-title">
           <h1>
-            <TreePine size={28} color="#facc15" />
+            <img
+              src="/logo.svg"
+              alt="Wishlist Navideña"
+              width={40}
+              height={40}
+              className="brand-logo-sm"
+            />
             {group.name}
           </h1>
           {group.budget_note && <p className="group-meta">{group.budget_note}</p>}
@@ -279,52 +286,73 @@ export default function GroupWishlistClient({ slug }: { slug: string }) {
               </div>
 
               <div className="items-list">
-                {person.items.map((item) => (
-                  <div
-                    key={item.id}
-                    className={`item-row ${item.reserved ? "reserved" : ""}`}
-                  >
-                    <div className="item-info">
-                      <a
-                        href={item.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="item-title"
-                      >
-                        {item.title}
-                        <ExternalLink size={14} />
-                      </a>
-                      <div className="item-meta">
-                        {item.price && <span>Precio aprox: {item.price}</span>}
-                        {item.note && <span>{item.note}</span>}
+                {person.items.map((item) => {
+                  const preview = getStorePreview(item.url);
+                  return (
+                    <div
+                      key={item.id}
+                      className={`item-row ${item.reserved ? "reserved" : ""}`}
+                    >
+                      <div className="item-info">
+                        <div className="item-title-row">
+                          <img
+                            src={preview.faviconUrl}
+                            alt=""
+                            width={18}
+                            height={18}
+                            className="store-favicon"
+                          />
+                          <a
+                            href={item.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="item-title"
+                          >
+                            {item.title}
+                          </a>
+                        </div>
+                        <div className="item-meta">
+                          <span className="store-host">{preview.host}</span>
+                          {item.price && <span>· {item.price}</span>}
+                          {item.note && <span>· {item.note}</span>}
+                        </div>
+                      </div>
+
+                      <div className="item-actions">
+                        <a
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`btn btn-sm btn-store-${preview.variant}`}
+                        >
+                          {preview.ctaLabel}
+                          <ExternalLink size={13} />
+                        </a>
+                        {item.reserved && (
+                          <span className="tag-reserved">
+                            <Check size={13} />
+                            Reservado
+                          </span>
+                        )}
+                        <button
+                          className="btn btn-ghost btn-sm"
+                          type="button"
+                          onClick={() => toggleReserve(item)}
+                        >
+                          {item.reserved ? "Liberar" : "Lo regalo yo"}
+                        </button>
+                        <button
+                          className="btn btn-ghost btn-sm"
+                          type="button"
+                          title="Eliminar regalo"
+                          onClick={() => deleteItem(item.id)}
+                        >
+                          <Trash2 size={14} />
+                        </button>
                       </div>
                     </div>
-
-                    <div className="item-actions">
-                      {item.reserved && (
-                        <span className="tag-reserved">
-                          <Check size={13} />
-                          Reservado
-                        </span>
-                      )}
-                      <button
-                        className="btn btn-ghost btn-sm"
-                        type="button"
-                        onClick={() => toggleReserve(item)}
-                      >
-                        {item.reserved ? "Liberar" : "Lo regalo yo"}
-                      </button>
-                      <button
-                        className="btn btn-ghost btn-sm"
-                        type="button"
-                        title="Eliminar regalo"
-                        onClick={() => deleteItem(item.id)}
-                      >
-                        <Trash2 size={14} />
-                      </button>
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </article>
           ))}

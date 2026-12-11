@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="giftBg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f43f7e" />
+      <stop offset="100%" stop-color="#be185d" />
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#giftBg)" />
+  <!-- Bow left -->
+  <path
+    d="M64 40C56 26 39 24 38 35C37 43 49 44 64 44"
+    fill="#ffffff"
+  />
+  <!-- Bow right -->
+  <path
+    d="M64 40C72 26 89 24 90 35C91 43 79 44 64 44"
+    fill="#ffffff"
+  />
+  <!-- Lid left & right -->
+  <rect x="24" y="44" width="33" height="18" rx="6" fill="#ffffff" />
+  <rect x="71" y="44" width="33" height="18" rx="6" fill="#ffffff" />
+  <!-- Box left & right -->
+  <rect x="30" y="67" width="27" height="37" rx="6" fill="#ffffff" />
+  <rect x="71" y="67" width="27" height="37" rx="6" fill="#ffffff" />
+</svg>

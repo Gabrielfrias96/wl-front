@@ -465,3 +465,67 @@ body {
 .back-link:hover {
   color: var(--gold);
 }
+
+.hero-logo-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.brand-logo {
+  border-radius: 18px;
+  box-shadow: 0 10px 28px rgba(244, 63, 126, 0.35);
+}
+
+.brand-logo-sm {
+  border-radius: 11px;
+  box-shadow: 0 4px 14px rgba(244, 63, 126, 0.3);
+  flex-shrink: 0;
+}
+
+.item-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.store-favicon {
+  border-radius: 4px;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 1px;
+}
+
+.store-host {
+  color: var(--text-muted);
+  opacity: 0.85;
+}
+
+.btn-store-ml {
+  background: #ffe600;
+  color: #2d3277;
+}
+
+.btn-store-ml:hover {
+  background: #f5dc00;
+}
+
+.btn-store-amazon {
+  background: #ff9900;
+  color: #111827;
+}
+
+.btn-store-amazon:hover {
+  background: #f59e0b;
+}
+
+.btn-store-default {
+  background: rgba(250, 204, 21, 0.16);
+  color: var(--gold);
+  border: 1px solid var(--border);
+}
+
+.btn-store-default:hover {
+  background: rgba(250, 204, 21, 0.25);
+}
+
