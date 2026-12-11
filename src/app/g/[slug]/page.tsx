@@ -28,11 +28,20 @@ export async function generateMetadata({
           description,
           type: "website",
           locale: "es_AR",
+          images: [
+            {
+              url: "/og-image.png",
+              width: 1200,
+              height: 630,
+              alt: `${group.name} — Wishlist Navideña`,
+            },
+          ],
         },
         twitter: {
           card: "summary_large_image",
           title: `${group.name} — Wishlist Navideña`,
           description,
+          images: ["/og-image.png"],
         },
       };
     }
@@ -43,6 +52,26 @@ export async function generateMetadata({
   return {
     title: "Grupo navideño",
     description: "Entrá para ver las wishlists del grupo o cargar la tuya.",
+    openGraph: {
+      title: "Grupo navideño — Wishlist Navideña",
+      description: "Entrá para ver las wishlists del grupo o cargar la tuya.",
+      type: "website",
+      locale: "es_AR",
+      images: [
+        {
+          url: "/og-image.png",
+          width: 1200,
+          height: 630,
+          alt: "Wishlist Navideña",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "Grupo navideño — Wishlist Navideña",
+      description: "Entrá para ver las wishlists del grupo o cargar la tuya.",
+      images: ["/og-image.png"],
+    },
   };
 }
 

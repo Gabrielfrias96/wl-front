@@ -22,12 +22,21 @@ export const metadata: Metadata = {
     title: "Wishlist Navideña — Compartí tu lista de regalos",
     description:
       "Creá un grupo navideño, compartí el link y dejá que cada uno cargue su lista de regalos.",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Wishlist Navideña",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Wishlist Navideña — Compartí tu lista de regalos",
     description:
       "Creá un grupo navideño, compartí el link y dejá que cada uno cargue su lista de regalos.",
+    images: ["/og-image.png"],
   },
 };
 
